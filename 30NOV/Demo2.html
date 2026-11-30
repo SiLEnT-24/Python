@@ -1,0 +1,35 @@
+<html>
+    <head>
+        <style>
+            .container
+            {
+                background-color: aliceblue;
+                display: flex;
+                flex-direction: column;
+                flex-wrap: wrap;
+                justify-content: space-around;
+            }
+            .container div
+            {
+                padding: 15px;
+                background: antiquewhite;
+                margin: 10px;
+                flex: 1 1 20px;
+            }
+            @media(max-width:600px)
+            {
+                .container
+                {
+                    flex-direction: column;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div>div1</div>
+            <div>div2</div>
+            <div>div3</div>
+        </div>
+    </body>
+</html>

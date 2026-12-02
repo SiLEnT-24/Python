@@ -477,3 +477,16 @@ types classes
 
           Error occurs at compile time and Exception occurs at runtime.
 
+MYSQL:
+aggregate function
+              1. max(): It returns max value of specified columns
+              2. min():
+              3. sum():
+              4. count(): to count total no. of specified columns
+              5. avg(): to count average
+
+              ex:  1 select max(marks) as maxmarks from student2
+                   2 select min(marks) as minmarks from student2
+                   3 select count * as totalrow from student2
+                   4 select sum(salary) as totalsalary from employee
+                   5 select avg(salary) as avgsalary form employee

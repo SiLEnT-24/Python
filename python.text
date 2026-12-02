@@ -490,3 +490,10 @@ aggregate function
                    3 select count * as totalrow from student2
                    4 select sum(salary) as totalsalary from employee
                    5 select avg(salary) as avgsalary form employee
+
+                   1 max(marks) as maxmarks from student2
+                   2 min(marks) as minmarks from student2
+                   3 count * as totalrow from student2
+                   4 sum(salary) as total
+                   5 avg(salary) as avgsalary
+                   6 count(*) totalrow from emoployee

@@ -497,3 +497,13 @@ aggregate function
                    4 sum(salary) as total
                    5 avg(salary) as avgsalary
                    6 count(*) totalrow from emoployee
+
+setting for all global code like database connectivity like installed app,media url, middle ware amd session management
+url.py : url show path of web Application inside this file we can write routes(path) url file call the function of view.py file
+views.py: inside the views.py file we can write logics in the form of function this file is create by user inside the main aap folder
+manage.py: manage.py file check the configuration of python and django it is a main file used to interact with your project from the command line utility
+           we can manage several command 
+           1. python manage.py runserver
+           2. python manage.py makemigrations aapname
+           3. python manage.py migrate
+

@@ -515,4 +515,14 @@ model.py: models represent the models of web application in the form of class it
 init.py : Its an empty python file it called when the package of one its module is imported
 
 wsgi.py: wsgi stands web server gateway interface . this is used fior deploying the project in wsgi . its helps communiction between django application and web server
+asgi.py: asgi asynchronous server gateway interface . its also use for deploying your django application and webserver asynchronously
 
+project is a collection of application inside the project we can design application as per aur project requirement .
+
+Application is a collection of modules or        which is design as per project need 
+
+install mysql connector in cmd 
+pip install mysql-connector-python
+
+install mysql client
+pip install mysqlclient

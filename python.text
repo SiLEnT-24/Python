@@ -507,3 +507,12 @@ manage.py: manage.py file check the configuration of python and django it is a m
            2. python manage.py makemigrations aapname
            3. python manage.py migrate
 
+2. It create a migration folder inside your main aap inside this folder all tables created in form of class 
+
+3. this command create table inside your database 
+
+model.py: models represent the models of web application in the form of class it contain no logic only include table structure
+init.py : Its an empty python file it called when the package of one its module is imported
+
+wsgi.py: wsgi stands web server gateway interface . this is used fior deploying the project in wsgi . its helps communiction between django application and web server
+

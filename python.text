@@ -526,3 +526,64 @@ pip install mysql-connector-python
 
 install mysql client
 pip install mysqlclient
+
+ORM (Object-Relational Mapping):
+ORM is used in Django to interact with a database using Python classes and objects instead of writing raw SQL queries.
+
+Model:
+A model is a Python class that represents a database table.
+Each model attribute represents a table column.
+
+Example:
+from django.db import models
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    marks = models.IntegerField()
+
+Create a table:
+python manage.py makemigrations
+python manage.py migrate
+
+Insert data:
+student = Student(name="Rahul", marks=80)
+student.save()
+
+Student.objects.create(name="Rahul", marks=80)
+
+Fetch all records:
+Student.objects.all()
+
+Fetch one record:
+Student.objects.get(id=1)
+
+Filter records:
+Student.objects.filter(marks__gte=60)
+
+Update a record:
+student = Student.objects.get(id=1)
+student.marks = 90
+student.save()
+
+Student.objects.filter(id=1).update(marks=90)
+
+Delete a record:
+student = Student.objects.get(id=1)
+student.delete()
+
+Student.objects.filter(id=1).delete()
+
+Count records:
+Student.objects.count()
+
+Order records:
+Student.objects.all().order_by("marks")
+Student.objects.all().order_by("-marks")
+
+ORM advantages:
+1. No need to write complex SQL queries.
+2. Makes database operations easier and faster.
+3. Supports multiple databases.
+4. Prevents SQL injection.
+5. Provides migration support.
+

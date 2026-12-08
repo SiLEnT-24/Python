@@ -16,9 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+#for connect view to url
 from . import views
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('home/', views.home, name='home'),
-    path('', views.about, name='about'),
+    path('',views.home),
+    path('about/',views.about),
+    path('register/',views.register),
+    path('contact/',views.contact),
 ]

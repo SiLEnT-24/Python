@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-35)g4&f&m+zzu@nyi*anx$(yv#5=ekisqyly%25i)m37b(h@-2'
+SECRET_KEY = 'django-insecure-z4r*5xpmx(cd=c%u9+n7ail(wky!b+8j0vu^ndms+l-&u293*y'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'django1'
+    'django1',
 ]
 
 MIDDLEWARE = [
@@ -77,10 +77,10 @@ WSGI_APPLICATION = 'django1.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME':   'workshopdb1',
-        'USER':   'root',
-        'PASSWORD': '',
-        'HOST': 'localhost',
+        'NAME': 'workshopdb1', #database name
+        'USER': 'root', #mysql username
+        'PASSWORD': '', #mysql password
+        'HOST': 'localhost', #server name
     }
 }
 
@@ -125,3 +125,4 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+

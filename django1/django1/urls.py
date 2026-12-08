@@ -25,4 +25,5 @@ urlpatterns = [
     path('about/',views.about),
     path('register/',views.register),
     path('contact/',views.contact),
+    path('login/',views.login),
 ]

@@ -20,10 +20,12 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
     path('',views.home),
     path('about/',views.about),
     path('register/',views.register),
     path('contact/',views.contact),
     path('login/',views.login),
+    path('admin/',views.admin),
+    path('django-admin/', admin.site.urls),
+    path('logout1/',views.logout),
 ]

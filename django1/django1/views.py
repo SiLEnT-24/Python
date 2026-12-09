@@ -1,7 +1,9 @@
 #write your program logics here 
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 #for call models 
 from . import models
+#for logout
+from django.contrib.auth import logout
 
 def home(request):
     return render(request,"masterpage.html")
@@ -43,6 +45,23 @@ def login(request):
             request.session["email"]=email
             request.session["role"]=role
             request.session["name"]=name
+
+            if role.lower() == "admin":
+                return redirect("/admin/")
         else:
             msg="Login Failed"
         return render(request,"login.html",{"msg":msg})
+
+def admin(request):
+    role=request.session.get("role")
+    email=request.session.get("email")
+    return render(request,"admin.html",{"role":role})
+
+def logout1(request):
+    logout(request)
+    return redirect("http://localhost:8000")
+
+def studentList(request):
+    #for student data
+    result=models.mstuser1.objects.filter(role="student")
+    return render(request,"studentlist.html",{"result":result})

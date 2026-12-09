@@ -587,3 +587,21 @@ ORM advantages:
 4. Prevents SQL injection.
 5. Provides migration support.
 
+
+for create a new session
+
+request.session["sessionname"]=value
+
+for fetch data from session
+
+varname=request.session.get("sessionname)
+
+for expire/delete session
+
+for logout
+from django.contrib.auth import logout
+
+def logout1(request):
+                logout(request)
+                return redirect('http://localhost:8000/')
+                

@@ -14,16 +14,17 @@
                     Login
                 </h2>
 
-                <form>
+                <form method="post">
+                    {% csrf_token %}
 
                     <div class="mb-3">
                         <label class="form-label">Email Address</label>
-                        <input type="email" class="form-control"
+                        <input type="email" class="form-control" name="email" id="email"
                                placeholder="Enter email" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Password</label>
-                        <input type="password" class="form-control"
+                        <input type="password" class="form-control" name="pwd" id="pwd" maxlength="13"
                                placeholder="Enter Password" required>
                     </div>
                    

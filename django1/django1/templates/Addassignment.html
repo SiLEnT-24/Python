@@ -1,0 +1,68 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+{% block content %}
+<!-- Login Form -->
+<section class="container py-5" id="booking">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center section-title">
+                    Add Assignment Form
+                </h2>
+                {{msg}}
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Assignment Title</label>
+                        <input type="text" class="form-control" name="assignment_title" id="assignment_title"
+                               placeholder="Enter assignment title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Due Date</label>
+                        <input type="date" class="form-control" name="submitdate" id="submitdate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Assignment File</label>
+                        <input type="file" class="form-control" name="filename" id="filename" required>
+                    </div>
+                   
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Add Assignment
+                    </button>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Assignment Title</label>
+                        <input type="text" class="form-control" name="assignment_title" id="assignment_title"
+                               placeholder="Enter assignment title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Due Date</label>
+                        <input type="date" class="form-control" name="submitdate" id="submitdate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Assignment File</label>
+                        <input type="file" class="form-control" name="filename" id="filename" required>
+                    </div>
+                   
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Add Assignment
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

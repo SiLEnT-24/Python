@@ -24,7 +24,7 @@ def register(request):
             mobile=mobile,
             email=email,
             pwd=pwd,
-            role="User",
+            role="student",
         )
     return render(request,"register.html")
 
@@ -39,29 +39,50 @@ def login(request):
         pwd=request.POST.get("pwd")
         result = models.mstuser1.objects.filter(email=email, pwd=pwd).first()
         if result:
-            msg="Login Success"
-            role=result.role
+            role=(result.role or "student").strip().lower()
             name=result.name
+            if role in ("user", "student"):
+                role="student"
+                if result.role != "student":
+                    result.role="student"
+                    result.save(update_fields=["role"])
             request.session["email"]=email
             request.session["role"]=role
             request.session["name"]=name
 
-            if role.lower() == "admin":
+            if role == "admin":
                 return redirect("/admin/")
+            if role == "student":
+                return redirect("/student/")
+            return redirect("/")
         else:
             msg="Login Failed"
         return render(request,"login.html",{"msg":msg})
 
 def admin(request):
     role=request.session.get("role")
-    email=request.session.get("email")
-    return render(request,"admin.html",{"role":role})
+    if role != "admin":
+        return redirect("/login/")
+    return render(request,"admin.html",{"role":role.capitalize()})
 
 def logout1(request):
     logout(request)
-    return redirect("http://localhost:8000")
+    return redirect("/")
 
 def studentList(request):
-    #for student data
-    result=models.mstuser1.objects.filter(role="student")
+    role=request.session.get("role")
+    if role != "admin":
+        return redirect("/login/")
+    result=models.mstuser1.objects.filter(role__iexact="student")
     return render(request,"studentlist.html",{"result":result})
+
+def student(request):
+    role=request.session.get("role")
+    if role != "student":
+        return redirect("/login/")
+    email=request.session.get("email")
+    user=models.mstuser1.objects.filter(email=email).first()
+    if user is None:
+        return redirect("/login/")
+    assignments=models.assignment.objects.filter(email__iexact=user.email).order_by("submitdate")
+    return render(request,"student.html",{"user":user, "assignments":assignments})

@@ -27,5 +27,7 @@ urlpatterns = [
     path('login/',views.login),
     path('admin/',views.admin),
     path('django-admin/', admin.site.urls),
-    path('logout1/',views.logout),
+    path('logout1/',views.logout1),
+    path('studentlist/',views.studentList),
+    path('student/',views.student),
 ]

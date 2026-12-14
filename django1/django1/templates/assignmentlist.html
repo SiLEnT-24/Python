@@ -1,0 +1,44 @@
+{% extends 'masterpage.html' %}
+{% block menu %}
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="/admin/">Student Assignment Assistant</a>
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="/admin/">Admin</a></li>
+            <li class="nav-item"><a class="nav-link" href="/studentlist/">Student List</a></li>
+            <li class="nav-item"><a class="btn btn-warning ms-lg-3" href="/logout1/">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow p-4">
+                <h2 class="text-center section-title">
+                    Assignment List
+                </h2>
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Mobile No.</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                    {% for x in result %}
+                    <tr>
+                        <td>{{x.id}}</td>
+                        <td>{{x.name}}</td>
+                        <td>{{x.mobile}}</td>
+                        <td>{{x.email}}</td>
+                        <td>{{x.role}}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

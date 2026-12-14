@@ -5,7 +5,16 @@
         <a class="navbar-brand" href="/student/">Student Assignment Assistant</a>
         <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link" href="/student/">My Dashboard</a></li>
+            
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'home' %}">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/addassignment/">Add Assignment</a>
+            </li>
+
             <li class="nav-item"><a class="btn btn-warning ms-lg-3" href="/logout1/">Logout</a></li>
+
         </ul>
     </div>
 </nav>
@@ -50,8 +59,23 @@
                             <tr>
                                 <td>{{ assignment.assignment_title }}</td>
                                 <td>{{ assignment.submitdate|date:"M j, Y" }}</td>
-                                <td>{{ assignment.filename }}</td>
-                                <td>{{ assignment.status1|title }}</td>
+                                <td>
+                                    <a href="{% url 'download_file' filename=assignment.filename %}">
+                                        {{ assignment.filename }}
+                                    </a>
+                                    {% if assignment.solution_filename %}
+                                    <br>
+                                    <a href="{% url 'download_file' filename=assignment.solution_filename %}">
+                                        Download solution
+                                    </a>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {{ assignment.status1|title }}
+                                    {% if assignment.admin_comment %}
+                                    <br><small>{{ assignment.admin_comment }}</small>
+                                    {% endif %}
+                                </td>
                             </tr>
                             {% endfor %}
                         </tbody>

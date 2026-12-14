@@ -1,0 +1,56 @@
+{% extends 'masterpage.html' %}
+{% block menu %}
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="/admin/">Student Assignment Assistant</a>
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="/admin/">Admin</a></li>
+            <li class="nav-item"><a class="nav-link" href="/studentlist/">Student List</a></li>
+            <li class="nav-item"><a class="btn btn-warning ms-lg-3" href="/logout1/">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow p-4">
+                <h2 class="text-center section-title">Pending Assignments</h2>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>srno</th>
+                            <th>Title</th>
+                            <th>Due Date</th>
+                            <th>Email</th>
+                            <th>File</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assignment in result %}
+                        <tr>
+                            <td>{{ assignment.assignment_name }}</td>
+                            <td>{{ assignment.assignment_title }}</td>
+                            <td>{{ assignment.submitdate|date:"M j, Y" }}</td>
+                            <td>{{ assignment.email }}</td>
+                            <td>
+                                <a href="{% url 'download_file' filename=assignment.filename %}">Download</a>
+                            </td>
+                            <td>{{ assignment.status1|title }}</td>
+                            <td>
+                                <a href="{% url 'solution' assignment.assignment_name %}">Review</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="text-center">No pending assignments.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

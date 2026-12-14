@@ -16,18 +16,27 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.conf import settings
+from django.conf.urls.static import static
 #for connect view to url
 from . import views
 
 urlpatterns = [
-    path('',views.home),
-    path('about/',views.about),
-    path('register/',views.register),
-    path('contact/',views.contact),
-    path('login/',views.login),
-    path('admin/',views.admin),
+    path('', views.home, name='home'),
+    path('about/', views.about, name='about'),
+    path('register/', views.register, name='register'),
+    path('contact/', views.contact, name='contact'),
+    path('login/', views.login, name='login'),
+    path('admin/', views.admin, name='admin_dashboard'),
     path('django-admin/', admin.site.urls),
-    path('logout1/',views.logout1),
-    path('studentlist/',views.studentList),
-    path('student/',views.student),
+    path('logout1/', views.logout1, name='logout'),
+    path('studentlist/', views.studentList, name='student_list'),
+    path('student/', views.student, name='student_dashboard'),
+    path('addassignment/', views.addassignment, name='add_assignment'),
+    path('pendinglist/', views.pendinglist, name='pending_list'),
+    path('solution/<int:assignment_name>/', views.solution, name='solution'),
+    path('download/<path:filename>/', views.download_file, name='download_file'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

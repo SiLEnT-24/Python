@@ -6,6 +6,7 @@
         <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link" href="/admin/">Admin</a></li>
             <li class="nav-item"><a class="nav-link" href="/studentlist/">Student List</a></li>
+            <li class="nav-item"><a class="nav-link" href="/pendinglist/">Pending Assignments</a></li>
             <li class="nav-item"><a class="btn btn-warning ms-lg-3" href="/logout1/">Logout</a></li>
         </ul>
     </div>
@@ -19,6 +20,20 @@
                 <h2 class="text-center section-title">
                     Welcome {{ role }}
                 </h2>
+                <div class="row text-center mt-4">
+                    <div class="col-md-4">
+                        <h3>{{ stats.students }}</h3>
+                        <p>Students</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3>{{ stats.pending }}</h3>
+                        <p>Pending</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3>{{ stats.total }}</h3>
+                        <p>Assignments</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

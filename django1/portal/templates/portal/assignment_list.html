@@ -1,0 +1,29 @@
+{% extends 'portal/base.html' %}
+{% block title %}Assignments{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div><p class="eyebrow mb-1">ADMINISTRATION</p><h1 class="page-title mb-1">Assignments</h1><p class="text-secondary mb-0">Create, edit, publish, and review assignment work.</p></div>
+    <a class="btn btn-primary" href="{% url 'portal:assignment-create' %}">Create assignment</a>
+</div>
+<section class="panel-card">
+    <form method="get" class="row g-2 align-items-end mb-3">
+        <div class="col-md-7"><label class="form-label" for="assignment-search">Search assignments</label><input id="assignment-search" class="form-control" type="search" name="q" value="{{ q }}"></div>
+        <div class="col-md-3"><label class="form-label" for="assignment-active">Status</label><select class="form-select" name="active" id="assignment-active"><option value="">All</option><option value="yes" {% if active == 'yes' %}selected{% endif %}>Active</option><option value="no" {% if active == 'no' %}selected{% endif %}>Archived</option></select></div>
+        <div class="col-md-2"><button class="btn btn-outline-secondary w-100">Filter</button></div>
+    </form>
+    <div class="table-responsive"><table class="table align-middle portal-table">
+        <thead><tr><th>Assignment</th><th>Subject</th><th>Due</th><th>Submissions</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        {% for assignment in assignments %}
+            <tr>
+                <td><strong><a href="{% url 'portal:assignment-detail' assignment.pk %}">{{ assignment.title }}</a></strong><div class="small text-secondary">{% if assignment.portal_detail %}{{ assignment.portal_detail.category }}{% endif %}</div></td>
+                <td>{% if assignment.portal_detail %}{{ assignment.portal_detail.subject }}{% else %}—{% endif %}</td>
+                <td>{{ assignment.due_date|date:"M j, Y" }}</td><td>{{ assignment.submission_count }}</td>
+                <td>{% if assignment.is_active %}<span class="status-pill status-approved">Active</span>{% else %}<span class="status-pill">Archived</span>{% endif %}</td>
+                <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{% url 'portal:assignment-edit' assignment.pk %}">Edit</a>{% if assignment.is_active %}<form class="d-inline" method="post" action="{% url 'portal:assignment-archive' assignment.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary" type="submit">Archive</button></form>{% endif %}</td>
+            </tr>
+        {% empty %}<tr><td colspan="6" class="text-center text-secondary py-4">No assignments found.</td></tr>{% endfor %}
+        </tbody>
+    </table></div>
+</section>
+{% endblock %}

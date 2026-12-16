@@ -1,0 +1,21 @@
+{% extends 'plus/base.html' %}{% block body %}
+<h1>{% if request.admin %}Admin overview{% else %}Hello, {{ request.session.name }}{% endif %}</h1>
+<div class="stats">{% if request.admin %}<div><b>{{ students }}</b>Students</div>{% endif %}<div><b>{{ total }}</b>Assignments</div>
+{% for k,v in counts.items %}<div><b>{{ v }}</b>{{ k }}</div>{% endfor %}</div>
+{% if unread %}<div class="alert alert-primary">Unread messages: {% for m in unread %}<a href="/plus/a/{{ m.assignmentno }}/">#{{ m.assignmentno }}</a> {% endfor %}</div>{% endif %}
+{% for a in upcoming %}<div class="alert alert-warning">{% if a.m.due < today %}Overdue{% else %}Due soon{% endif %}: <a href="/plus/a/{{ a.pk }}/">{{ a.assigntitle }}</a>, {{ a.m.due }}</div>{% endfor %}
+<div class="grid"><section><h2>Status</h2><canvas id="s"></canvas></section><section><h2>Average marks</h2><canvas id="p"></canvas></section></div>
+<section><form class="filters"><input class="form-control" name="q" value="{{ q }}" placeholder="Title, subject, category or email">
+<select class="form-select" name="state"><option value="">Any status</option>{% for k in counts %}<option {% if k == state %}selected{% endif %}>{{ k }}</option>{% endfor %}</select>
+<select class="form-select" name="priority"><option value="">Any priority</option><option {% if pri == 'High' %}selected{% endif %}>High</option><option {% if pri == 'Medium' %}selected{% endif %}>Medium</option><option {% if pri == 'Low' %}selected{% endif %}>Low</option></select>
+<button class="btn btn-primary">Filter</button></form>
+<div class="table-responsive"><table class="table table-hover"><tr><th>Title</th>{% if request.admin %}<th>Student</th>{% endif %}<th>Subject</th><th>Priority</th><th>Uploaded</th><th>Due</th><th>Status</th></tr>
+{% for a in rows %}<tr><td><a href="/plus/a/{{ a.pk }}/">{{ a.assigntitle }}</a></td>{% if request.admin %}<td>{{ a.emailid }}</td>{% endif %}<td>{{ a.m.subject|default:"-" }}</td><td>{{ a.m.priority|default:"Medium" }}</td><td>{{ a.submitdate }}</td><td>{{ a.m.due|default:"-" }}</td><td>{{ a.state }}</td></tr>
+{% empty %}<tr><td colspan="7">No assignments match. Clear the filters or add an assignment.</td></tr>{% endfor %}</table></div></section>
+<section><h2>Recent activity</h2>{% for n in notices %}<p>{{ n.text }} <small>{{ n.created|timesince }} ago</small></p>{% empty %}<p>Nothing yet.</p>{% endfor %}</section>
+{{ status_data|json_script:"sd" }}{{ score_data|json_script:"pd" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>for (const [el, id, type] of [['s','sd','doughnut'], ['p','pd','bar']]) {
+  const d = JSON.parse(document.getElementById(id).textContent);
+  new Chart(document.getElementById(el), {type, data: {labels: Object.keys(d), datasets: [{label: el === 's' ? 'Assignments' : 'Marks', data: Object.values(d), backgroundColor: ['#8b7cf6', '#2f5fd0', '#9cc3ff']}]}, options: {maintainAspectRatio: false}});
+}</script>{% endblock %}

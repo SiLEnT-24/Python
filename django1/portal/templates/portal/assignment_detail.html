@@ -1,0 +1,52 @@
+{% extends 'portal/base.html' %}
+{% block title %}{{ assignment.title }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div><a href="{% if is_admin %}{% url 'portal:assignment-list' %}{% else %}{% url 'portal:student-assignments' %}{% endif %}" class="small">← Assignments</a><p class="eyebrow mt-3 mb-1">{% if detail and detail.subject %}{{ detail.subject }}{% else %}ASSIGNMENT{% endif %}</p><h1 class="page-title mb-2">{{ assignment.title }}</h1><p class="text-secondary mb-0">Due {{ assignment.due_date|date:"M j, Y" }}{% if detail %} · {{ detail.priority }} priority{% endif %}</p></div>
+    {% if is_admin %}<a class="btn btn-outline-primary" href="{% url 'portal:assignment-edit' assignment.pk %}">Edit assignment</a>{% endif %}
+</div>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="panel-card mb-4"><h2 class="panel-title">Description</h2><div class="rich-text">{{ assignment.description|linebreaks }}</div>
+            {% if detail and detail.instructions %}<h3 class="h6 mt-4">Instructions</h3><div class="rich-text">{{ detail.instructions|linebreaks }}</div>{% endif %}
+            {% if detail and detail.category %}<p class="mt-3 mb-0"><span class="text-secondary">Category:</span> {{ detail.category }}</p>{% endif %}
+            {% if assignment.resource_file %}<a class="btn btn-sm btn-outline-primary mt-3" href="{% url 'portal:assignment-file' assignment.pk %}">Download assignment document</a>{% endif %}
+        </section>
+        {% if is_admin %}
+        <section class="panel-card"><div class="d-flex justify-content-between align-items-center mb-3"><h2 class="panel-title mb-0">Submissions</h2><span class="badge text-bg-light">{{ history|length }}</span></div>
+            <div class="table-responsive"><table class="table align-middle portal-table"><thead><tr><th>Student</th><th>Submitted</th><th>Status</th><th></th></tr></thead><tbody>
+                {% for submission in history %}<tr><td>{{ submission.student.name }}<div class="small text-secondary">{{ submission.student.emailid }}</div></td><td>{{ submission.submitted_at|date:"M j, Y H:i" }}</td><td><span class="status-pill">{{ submission.status }}</span></td><td><a class="btn btn-sm btn-outline-primary" href="{% url 'portal:submission-review' submission.pk %}">Review</a></td></tr>
+                {% empty %}<tr><td colspan="4" class="text-secondary text-center py-4">No submissions yet.</td></tr>{% endfor %}
+            </tbody></table></div>
+        </section>
+        {% else %}
+        <section class="panel-card"><h2 class="panel-title mb-3">Submit your work</h2>
+            {% if latest %}
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-3"><span class="status-pill">{{ latest.status }}</span><span class="small text-secondary">Attempt submitted {{ latest.submitted_at|date:"M j, Y H:i" }}</span><a href="{% url 'portal:submission-file' latest.pk 'file' %}" class="small">Download your submission</a></div>
+                {% if latest.status == 'Resubmit' %}<div class="alert alert-warning">Your teacher requested a correction. Upload a new attempt below.</div>
+                {% elif latest.status == 'Approved' %}<div class="alert alert-success">This assignment is completed.</div>
+                {% else %}<p class="text-secondary">You can upload another attempt when resubmission is requested.</p>{% endif %}
+                {% if latest.feedback %}<div class="feedback-box"><strong>Feedback</strong><p class="mb-0">{{ latest.feedback|linebreaksbr }}</p></div>{% endif %}
+                {% if submission_detail and submission_detail.description %}<div class="mt-3"><strong>Your submission note</strong><p class="mb-0">{{ submission_detail.description|linebreaksbr }}</p></div>{% endif %}
+                {% if latest.solution_filename %}<a href="{% url 'portal:submission-file' latest.pk 'solution' %}" class="btn btn-sm btn-outline-primary mt-3">Download solution</a>{% endif %}
+                {% for evaluation in evaluations %}<div class="border-top mt-3 pt-3"><small class="text-secondary">Review · {{ evaluation.created_at|date:"M j, Y H:i" }} · submission {{ evaluation.submission.submitted_at|date:"M j, Y" }}</small><div>{{ evaluation.get_status_display }}{% if evaluation.marks != None %} · {{ evaluation.marks }}/100{% endif %}</div><p class="mb-0">{{ evaluation.feedback }}</p></div>{% endfor %}
+            {% else %}
+                <p class="text-secondary">Upload a PDF, DOC, DOCX, or ZIP file (up to 10 MB).</p>
+            {% endif %}
+            {% if not latest or latest.status == 'Resubmit' %}
+            <form method="post" enctype="multipart/form-data" class="mt-3">
+                {% csrf_token %}
+                {% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>{% endfor %}
+                {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+                <button class="btn btn-primary" type="submit">{% if latest %}Submit new attempt{% else %}Submit assignment{% endif %}</button>
+            </form>
+            {% endif %}
+            {% if history|length > 1 %}<h3 class="h6 mt-4">Previous attempts</h3>{% for attempt in history %}{% if not forloop.first %}<div class="small border-top py-2">Attempt · {{ attempt.submitted_at|date:"M j, Y H:i" }} · {{ attempt.status }}</div>{% endif %}{% endfor %}{% endif %}
+        </section>
+        {% endif %}
+    </div>
+    <div class="col-lg-5">
+        <section class="panel-card"><h2 class="panel-title mb-3">Assignment information</h2><dl class="info-list"><dt>Deadline</dt><dd>{{ assignment.due_date|date:"l, F j, Y" }}</dd><dt>Priority</dt><dd>{% if detail %}{{ detail.priority }}{% else %}Medium{% endif %}</dd><dt>Subject</dt><dd>{% if detail and detail.subject %}{{ detail.subject }}{% else %}Not specified{% endif %}</dd><dt>Category</dt><dd>{% if detail and detail.category %}{{ detail.category }}{% else %}Not specified{% endif %}</dd></dl></section>
+    </div>
+</div>
+{% endblock %}

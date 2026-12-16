@@ -1,0 +1,20 @@
+{% extends 'portal/base.html' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="mb-4"><a href="{% url 'portal:assignment-list' %}" class="small">← Assignments</a><h1 class="page-title mt-2">{{ heading }}</h1></div>
+<section class="panel-card form-panel">
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <h2 class="panel-title mb-3">Assignment details</h2>
+        {% for field in assignment_form %}
+        <div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+        {% endfor %}
+        <hr class="my-4"><h2 class="panel-title mb-3">Subject and instructions</h2>
+        {% for field in detail_form %}
+        <div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+        {% endfor %}
+        {% if assignment_form.non_field_errors or detail_form.non_field_errors %}<div class="alert alert-danger">{{ assignment_form.non_field_errors }}{{ detail_form.non_field_errors }}</div>{% endif %}
+        <button class="btn btn-primary" type="submit">Save assignment</button>
+    </form>
+</section>
+{% endblock %}

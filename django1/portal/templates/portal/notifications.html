@@ -1,0 +1,23 @@
+{% extends 'portal/base.html' %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="mb-4"><p class="eyebrow mb-1">PORTAL</p><h1 class="page-title mb-1">Notifications</h1><p class="text-secondary mb-0">Announcements and assignment updates.</p></div>
+{% if is_admin %}
+<section class="panel-card form-panel mb-4"><h2 class="panel-title mb-3">Send a notification</h2><form method="post" novalidate>{% csrf_token %}
+    <div class="row g-3">{% for field in form %}<div class="col-md-6"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>{% endfor %}</div>
+    {% if form.non_field_errors %}<div class="alert alert-danger mt-3">{{ form.non_field_errors }}</div>{% endif %}
+    <button class="btn btn-primary mt-3" type="submit">Send notification</button>
+</form></section>
+{% endif %}
+<section class="panel-card">
+    <div class="notification-list">
+    {% for item in notifications %}
+        <article class="notification-item {% if not item.is_read %}notification-unread{% endif %}">
+            <div class="d-flex justify-content-between gap-3"><div><h2 class="h6 mb-1">{{ item.title }}</h2><p class="mb-2">{{ item.message|linebreaksbr }}</p><small class="text-secondary">{% if item.sender %}From {{ item.sender.name }} · {% endif %}{{ item.created_at|date:"M j, Y H:i" }}</small></div>
+                {% if not item.is_read %}<form method="post" action="{% url 'portal:notification-read' item.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary" type="submit">Mark read</button></form>{% else %}<span class="small text-secondary">Read</span>{% endif %}
+            </div>
+        </article>
+    {% empty %}<p class="text-secondary mb-0">There are no notifications yet.</p>{% endfor %}
+    </div>
+</section>
+{% endblock %}

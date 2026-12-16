@@ -1,39 +1,28 @@
 #models.py file for create table sturcture in django
 from django.db import models
 
-
 class mstuser1(models.Model):
-    name = models.CharField(max_length=30)
-    mobile = models.CharField(max_length=10)
-    email = models.EmailField(max_length=50, unique=True)
-    pwd = models.CharField(max_length=128)
-    role = models.CharField(max_length=15, default="student")
-
-    def __str__(self):
-        return self.name
-
+    name=models.CharField(max_length=30)
+    mobile=models.CharField(max_length=10)
+    emailid=models.EmailField(max_length=50, unique=True, db_column="email")
+    pwd=models.CharField(max_length=128)
+    role=models.CharField(max_length=15, default="student")
+    is_active=models.BooleanField(default=True)
 
 class assignment(models.Model):
-    class Status(models.TextChoices):
-        PENDING = "Pending", "Pending"
-        SUBMITTED = "Submitted", "Submitted"
-        REVIEWED = "Reviewed", "Reviewed"
+    assignmentno=models.AutoField(primary_key=True, db_column="assignment_name")
+    assigntitle=models.CharField(max_length=50, db_column="assignment_title")
+    submitdate=models.DateField()
+    emailid=models.EmailField(max_length=50, db_column="email")
+    filename=models.CharField(max_length=255)
+    status1=models.CharField(max_length=15)
+    admin_comment=models.TextField(blank=True, default="")
+    solution_filename=models.CharField(max_length=255, blank=True, default="")
 
-    assignment_name = models.AutoField(primary_key=True)
-    assignment_title = models.CharField(max_length=50)
-    submitdate = models.DateField()
-    email = models.EmailField(max_length=50)
-    filename = models.CharField(max_length=255)
-    status1 = models.CharField(
-        max_length=15,
-        choices=Status.choices,
-        default=Status.PENDING,
-    )
-    admin_comment = models.TextField(blank=True)
-    solution_filename = models.CharField(max_length=255, blank=True)
+class trnassignment(models.Model):
+    trnno=models.AutoField(primary_key=True)
+    assignmentno=models.IntegerField()
+    emailid=models.EmailField(max_length=50)
+    solutiondate=models.DateField()
+    solutionfile=models.CharField(max_length=255)
 
-    def __str__(self):
-        return self.assignment_title
-
-#c:\django1\django1\python manage.py makemigrations django1
-#c:\django1\django1\python manage.py migrate django1

@@ -1,0 +1,12 @@
+{% extends 'plus/base.html' %}{% block body %}
+<h1>{{ a.assigntitle }}</h1><p>{{ a.emailid }}, uploaded {{ a.submitdate }}. <a href="{% url 'download_file' a.filename %}">Download file</a>
+{% if request.admin and a.status1 == 'pending' %} · <a href="/solution/?srno={{ a.pk }}">Upload solution</a>{% endif %}</p>
+<div class="grid"><section><h2>Submission history</h2><p>Assignment uploaded on {{ a.submitdate }}</p>
+{% for s in solutions %}<p>Solution on {{ s.solutiondate }}: <a href="{% url 'download_file' s.solutionfile %}">{{ s.solutionfile }}</a></p>{% endfor %}</section>
+<section><h2>Details</h2><form method="post">{% csrf_token %}{{ mf.as_p }}<button class="btn btn-primary" name="act" value="meta">Save details</button></form></section>
+<section><h2>Marks and feedback</h2>{% for f in history %}<p><b>{{ f.marks }}/100</b> {{ f.text }} <small>{{ f.created|date:"d M Y" }}</small></p>{% empty %}<p>No feedback yet.</p>{% endfor %}
+{% if request.admin %}<form method="post">{% csrf_token %}{{ ff.as_p }}<button class="btn btn-primary" name="act" value="feedback">Send feedback</button></form>{% endif %}</section>
+<section><h2>Messages</h2>{% for m in thread %}<p><b>{{ m.sender }}</b>: {{ m.text }}</p>{% empty %}<p>No messages yet.</p>{% endfor %}
+<form method="post">{% csrf_token %}<textarea class="form-control" name="text" maxlength="2000" required></textarea><button class="btn btn-primary" name="act" value="message">Send message</button></form></section></div>
+{% if not request.admin %}<section><h2>AI study assistant</h2><form method="post">{% csrf_token %}<textarea class="form-control" name="text" maxlength="2000" required placeholder="Ask for an explanation, a hint or resources">{{ question }}</textarea><button class="btn btn-primary" name="act" value="ai">Ask</button></form>
+{% if answer %}<p class="answer">{{ answer }}</p>{% endif %}</section>{% endif %}{% endblock %}

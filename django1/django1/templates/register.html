@@ -1,7 +1,64 @@
+
 {% extends 'masterpage.html' %}
 {% load static %}
+{% block menu%}
+<!-- Navigation Menu -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <a class="navbar-brand" href="#">Student Assignment Assistant</a>
+
+        <button class="navbar-toggler bg-light"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>               
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/about/">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/contact/">Contact</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/register/">Register</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="btn btn-warning ms-lg-3"
+                       href="/login/">Login</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+<!-- Title Section -->
+<section class="hero">
+
+    <div class="container">
+
+        <h1>Simplify Your Assignments, Amplify Your Success!</h1>
+     
+    </div>
+
+</section>
+{% endblock %}
 {% block content %}
-<!-- Booking Form -->
+
 <section class="container py-5" id="booking">
 
     <div class="row justify-content-center">
@@ -9,40 +66,55 @@
         <div class="col-md-7">
 
             <div class="card shadow p-4">
+                {% if msg %}<div class="alert alert-info" role="status">{{ msg }}</div>{% endif %}
+                
 
                 <h2 class="text-center section-title">
                     Create Your Profile
                 </h2>
-                {% if msg %}<p class="text-center mt-3">{{ msg }}</p>{% endif %}
 
-                <form method="post">
+<form method="post" onsubmit="return validateForm()">
                     {% csrf_token %}
 
+                    <!-- Student Name -->
                     <div class="mb-3">
                         <label class="form-label">Student Name</label>
-                        <input type="text" class="form-control" name="name" id="name"
-                               placeholder="Enter your name" required>
+                        <input type="text" class="form-control"
+                            name="name" id="name"
+                            placeholder="Enter your name">
+                  <span id="nameError" class="text-danger"></span>
                     </div>
-                     <div class="mb-3">
+
+                   
+                    <div class="mb-3">
                         <label class="form-label">Mobile Number</label>
-                        <input type="tel" class="form-control" name="mobile" id="mobile" maxlength="10"
-                               placeholder="Enter mobile number" required>
+
+           <input type="tel" class="form-control"
+          name="mobile" id="mobile" maxlength="10"
+          placeholder="Enter mobile number">
+<span id="mobileError" class="text-danger"></span>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Email Address</label>
-                        <input type="email" class="form-control" name="email" id="email"
-                               placeholder="Enter email" required>
+
+  <input type="text" class="form-control"
+   name="emailid" id="emailid"
+   placeholder="Enter email">
+<span id="emailError" class="text-danger"></span>
                     </div>
+
+                    <!-- Password -->
                     <div class="mb-3">
                         <label class="form-label">Password</label>
-                        <input type="password" class="form-control" name="pwd" id="pwd"
-                               placeholder="Enter Password" required>
+
+     <input type="password" class="form-control"
+ name="pwd" id="pwd" minlength="8" maxlength="128" placeholder="Enter Password" required>
+ <span id="pwdError" class="text-danger"></span>
                     </div>
-                   
 
                     <button type="submit"
-                            class="btn btn-primary w-100">
+                        class="btn btn-primary w-100">
                         Create Profile
                     </button>
 
@@ -53,4 +125,83 @@
     </div>
 
 </section>
+<script>
+function validateForm()
+{
+    // Get values
+    var name = document.getElementById("name").value.trim();
+    var mobile = document.getElementById("mobile").value.trim();
+    var email = document.getElementById("emailid").value.trim();
+    var pwd = document.getElementById("pwd").value;
+
+    // Clear previous errors
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("mobileError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("pwdError").innerHTML = "";
+
+    var flag = true;
+
+    // Name validation
+    var namePattern = /^[A-Za-z ]+$/;
+
+    if(name == "")
+    {
+        document.getElementById("nameError").innerHTML =
+        "Enter your name";
+        flag = false;
+    }
+    else if(!namePattern.test(name))
+    {
+   document.getElementById("nameError").innerHTML ="Name should contain only alphabets";
+        flag = false;
+    }
+
+    // Mobile validation
+    var mobilePattern = /^[6-9][0-9]{9}$/;
+
+    if(mobile == "")
+    {
+        document.getElementById("mobileError").innerHTML =
+        "Please enter mobile number";
+
+        flag = false;
+    }
+    else if(!mobilePattern.test(mobile))
+    {
+        document.getElementById("mobileError").innerHTML =
+        "Enter valid 10 digit mobile number";
+        flag = false;
+    }
+    // Email validation
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(email == "")
+    {
+   document.getElementById("emailError").innerHTML ="Please enter email address";
+        flag = false;
+    }
+    else if(!emailPattern.test(email))
+    {
+document.getElementById("emailError").innerHTML="Enter valid email address";
+        flag = false;
+    }
+    // Password validation
+    var pwdPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[@#$%^&+=!]).{8,15}$/;
+
+    if(pwd == "")
+    {
+document.getElementById("pwdError").innerHTML = "Please enter password";
+        flag = false;
+    }
+    else if(!pwdPattern.test(pwd))
+    {
+        document.getElementById("pwdError").innerHTML =
+"Password must contain 8 characters, uppercase, lowercase, number and special character";
+        flag = false;
+    }
+    return flag;
+}
+</script>
+
 {% endblock %}

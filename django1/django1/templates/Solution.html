@@ -1,58 +1,134 @@
 {% extends 'masterpage.html' %}
-{% block menu %}
+{% load static %}
+{% block menu%}
+<!-- Navigation Menu -->
 <nav class="navbar navbar-expand-lg">
     <div class="container">
-        <a class="navbar-brand" href="/admin/">Student Assignment Assistant</a>
-        <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link" href="/admin/">Admin</a></li>
-            <li class="nav-item"><a class="nav-link" href="/studentlist/">Student List</a></li>
-            <li class="nav-item"><a class="btn btn-warning ms-lg-3" href="/logout1/">Logout</a></li>
-        </ul>
+        <a class="navbar-brand" href="#">Student Assignment Assistant</a>
+
+        <button class="navbar-toggler bg-light"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/adminhome/">
+                        Home</a>
+                </li>               
+
+                <li class="nav-item">
+   <a class="nav-link" href="/studentslist/">
+                        Students List</a>
+                </li>
+                 <li class="nav-item">
+   <a class="nav-link" href="/pendinglist/">
+                        Pending assignment List</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-warning ms-lg-3"
+                       href="/logout1/">Logout</a>
+                </li>
+
+            </ul>
+        </div>
     </div>
 </nav>
+
+
+
+<!-- Title Section -->
+<section class="hero">
+
+    <div class="container">
+
+        <h1>Simplify Your Assignments, Amplify Your Success!</h1>
+     
+    </div>
+
+</section>
 {% endblock %}
+
 {% block content %}
-<section class="container py-5">
+<!-- Admin home page -->
+<section class="container py-5" id="booking">
     <div class="row justify-content-center">
-        <div class="col-md-7">
-            <div class="card shadow p-4">
-                <h2 class="text-center section-title">Upload Solution File</h2>
-                {% if msg %}<p class="text-center mt-3">{{ msg }}</p>{% endif %}
-                <dl class="row">
-                    <dt class="col-sm-4">Assignment</dt>
-                    <dd class="col-sm-8">{{ assignment.assignment_title }}</dd>
-                    <dt class="col-sm-4">Due Date</dt>
-                    <dd class="col-sm-8">{{ assignment.submitdate|date:"M j, Y" }}</dd>
-                    <dt class="col-sm-4">Student</dt>
-                    <dd class="col-sm-8">{{ assignment.email }}</dd>
-                </dl>
-                <p>
-                    <a href="{% url 'download_file' filename=assignment.filename %}">
-                        Download submitted file
-                    </a>
-                </p>
-                <form method="post" enctype="multipart/form-data">
-                    {% csrf_token %}
-                    <div class="mb-3">
-                        <label class="form-label">Status</label>
-                        <select class="form-control" name="status1">
-                            <option value="Pending" {% if assignment.status1 == "Pending" %}selected{% endif %}>Pending</option>
-                            <option value="Submitted" {% if assignment.status1 == "Submitted" %}selected{% endif %}>Submitted</option>
-                            <option value="Reviewed" {% if assignment.status1 == "Reviewed" %}selected{% endif %}>Reviewed</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Admin Comment</label>
-                        <textarea class="form-control" name="admin_comment" rows="4">{{ assignment.admin_comment }}</textarea>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Solution File</label>
-                        <input type="file" class="form-control" name="solution_filename">
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Save Review</button>
-                </form>
+        <div class="col-md-10">
+            <div class="card shadow p-10">
+                <h2 class="text-center section-title">
+                    Upload Solution File
+                </h2>
+                {% for x in result %}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <table border="1">
+    <tr>
+ <td>Assignment no.</td>
+    <td>
+<input type="text" class="form-control"
+   name="assignmentno" value="{{ x.assignmentno }}"
+   readonly >            
+         </td>                     
+    </tr> 
+    <tr>
+    <td>Assignment Title</td>
+    <td>
+<input type="text" class="form-control"
+   name="assigntitle" value="{{ x.assigntitle }}"
+   readonly >            
+         </td>                     
+    </tr>  
+    <tr>
+    <td>Submit date</td>
+    <td>
+<input type="text" class="form-control"
+   name="submitdate" value="{{ x.submitdate }}"
+   readonly >            
+         </td>                     
+    </tr>    
+    <tr>
+    <td>Email id</td>
+    <td>
+<input type="text" class="form-control"
+   name="emailid" value="{{ x.emailid }}"
+   readonly >            
+         </td>                     
+    </tr>  
+    <tr>
+    <td>File name</td>
+    <td>
+<input type="text" class="form-control"
+   name="filename" value="{{ x.filename }}"
+   readonly >            
+         </td>                     
+    </tr> 
+    <tr>
+        <td>Solution File</td>
+        <td>
+<input type="file" class="form-control"
+     name="solutionfile" id="solutionfile"  required>            
+        </td>
+    </tr> 
+ <tr>
+    <td colspan="2" align="center">
+<button type="submit" 
+     class="btn btn-primary w-100">Upload Solution
+  </button>        
+    </td>
+ </tr>                     
+ </table>
+ </form>
+  {% endfor %}
+                
+                
+
             </div>
         </div>
     </div>
+
 </section>
 {% endblock %}

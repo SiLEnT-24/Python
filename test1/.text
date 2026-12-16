@@ -1,0 +1,17 @@
+CREATE DATABASE productdb;
+
+CREATE TABLE product(
+    code INT,
+    name VARCHAR(30),
+    qty INT,
+    price INT,
+    productdate VARCHAR
+);
+
+INSERT INTO product VALUES(111, "riya", 4, 5000, "21Oct2026");
+INSERT INTO product VALUES(115, "rehana", 5, 5600, "22Oct2026");
+INSERT INTO product VALUES(116, "rio", 6, 6000, "23Oct2026");
+
+SELECT* FROM product;
+SELECT FROM product ORDER BY code;
+

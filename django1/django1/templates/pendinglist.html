@@ -1,56 +1,101 @@
 {% extends 'masterpage.html' %}
-{% block menu %}
+{% load static %}
+{% block menu%}
+<!-- Navigation Menu -->
 <nav class="navbar navbar-expand-lg">
     <div class="container">
-        <a class="navbar-brand" href="/admin/">Student Assignment Assistant</a>
-        <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link" href="/admin/">Admin</a></li>
-            <li class="nav-item"><a class="nav-link" href="/studentlist/">Student List</a></li>
-            <li class="nav-item"><a class="btn btn-warning ms-lg-3" href="/logout1/">Logout</a></li>
-        </ul>
+        <a class="navbar-brand" href="#">Student Assignment Assistant</a>
+
+        <button class="navbar-toggler bg-light"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/adminhome/">
+                        Home</a>
+                </li>               
+
+                <li class="nav-item">
+   <a class="nav-link" href="/studentslist/">
+                        Students List</a>
+                </li>
+                 <li class="nav-item">
+   <a class="nav-link" href="/pendinglist/">
+                        Pending assignment List</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-warning ms-lg-3"
+                       href="/logout1/">Logout</a>
+                </li>
+
+            </ul>
+        </div>
     </div>
 </nav>
+
+
+
+<!-- Title Section -->
+<section class="hero">
+
+    <div class="container">
+
+        <h1>Simplify Your Assignments, Amplify Your Success!</h1>
+     
+    </div>
+
+</section>
 {% endblock %}
+
 {% block content %}
-<section class="container py-5">
+<!-- Admin home page -->
+<section class="container py-5" id="booking">
     <div class="row justify-content-center">
-        <div class="col-md-7">
-            <div class="card shadow p-4">
-                <h2 class="text-center section-title">Pending Assignments</h2>
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>srno</th>
-                            <th>Title</th>
-                            <th>Due Date</th>
-                            <th>Email</th>
-                            <th>File</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for assignment in result %}
-                        <tr>
-                            <td>{{ assignment.assignment_name }}</td>
-                            <td>{{ assignment.assignment_title }}</td>
-                            <td>{{ assignment.submitdate|date:"M j, Y" }}</td>
-                            <td>{{ assignment.email }}</td>
-                            <td>
-                                <a href="{% url 'download_file' filename=assignment.filename %}">Download</a>
-                            </td>
-                            <td>{{ assignment.status1|title }}</td>
-                            <td>
-                                <a href="{% url 'solution' assignment.assignment_name %}">Review</a>
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr><td colspan="6" class="text-center">No pending assignments.</td></tr>
-                        {% endfor %}
-                    </tbody>
+        <div class="col-md-10">
+            <div class="card shadow p-10">
+                <h2 class="text-center section-title">
+                    Pending assignment List
+                </h2>
+                <table border="1">
+                    <tr>
+                        <th>sr. no.</th>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Email Id</th>
+                        <th>File</th>
+                        <th>Option</th>
+                    </tr>
+                    {% for x in result %}
+                    <tr>
+                        <td>{{ x.assignmentno }}</td>
+                        <td>{{ x.assigntitle }}</td>
+                        <td>{{ x.submitdate }}</td>
+                        <td>{{ x.emailid }}</td>
+                        <td>{{ x.filename }}</td>
+                        <td>
+    <a href="/solution/?srno={{ x.assignmentno }}">
+        Select
+    </a> 
+    <br>
+   <a href="{% url 'download_file' x.filename %}">
+    Download</a>                          
+    </td>
+                    </tr>
+                    {% endfor %}
                 </table>
+             
+                
+                
+
             </div>
         </div>
     </div>
+
 </section>
 {% endblock %}

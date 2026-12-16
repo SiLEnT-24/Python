@@ -1,0 +1,3 @@
+{% extends 'plus/base.html' %}{% block body %}<h1>Notices</h1>
+{% if request.admin %}<section><form method="post">{% csrf_token %}<textarea class="form-control" name="text" maxlength="300" required></textarea><button class="btn btn-primary">Announce to all students</button></form></section>{% endif %}
+<section>{% for n in notices %}<p>{{ n.text }} <small>{{ n.created|date:"d M Y, H:i" }}</small></p>{% empty %}<p>No notices yet.</p>{% endfor %}</section>{% endblock %}

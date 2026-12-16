@@ -1,0 +1,11 @@
+{% extends 'portal/base.html' %}
+{% block title %}Activity log{% endblock %}
+{% block content %}
+<div class="mb-4"><p class="eyebrow mb-1">ADMINISTRATION</p><h1 class="page-title mb-1">Activity log</h1><p class="text-secondary mb-0">Recent account and assignment actions.</p></div>
+<section class="panel-card">
+    <div class="table-responsive"><table class="table align-middle portal-table"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Item</th><th>Details</th></tr></thead><tbody>
+    {% for item in activities %}<tr><td>{{ item.created_at|date:"M j, Y H:i" }}</td><td>{{ item.actor.name|default:"System" }}</td><td>{{ item.action }}</td><td>{{ item.object_type }}{% if item.object_id %} #{{ item.object_id }}{% endif %}</td><td>{{ item.details }}</td></tr>
+    {% empty %}<tr><td colspan="5" class="text-secondary text-center py-4">No activity recorded yet.</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+{% endblock %}

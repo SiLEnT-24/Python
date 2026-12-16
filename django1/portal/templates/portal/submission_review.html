@@ -1,0 +1,18 @@
+{% extends 'portal/base.html' %}
+{% block title %}Review submission{% endblock %}
+{% block content %}
+<div class="mb-4"><a href="{% url 'portal:assignment-detail' submission.published_assignment_id %}" class="small">← {{ submission.published_assignment.title }}</a><h1 class="page-title mt-2">Review submission</h1><p class="text-secondary">{{ submission.student.name }} · Attempt submitted {{ submission.submitted_at|date:"M j, Y H:i" }}</p></div>
+<div class="row g-4">
+    <div class="col-lg-6"><section class="panel-card"><h2 class="panel-title mb-3">Submitted work</h2><a class="btn btn-outline-primary" href="{% url 'portal:submission-file' submission.pk 'file' %}">Download student file</a>
+        {% if submission.solution_filename %}<a class="btn btn-outline-secondary" href="{% url 'portal:submission-file' submission.pk 'solution' %}">Download uploaded solution</a>{% endif %}
+        {% if submission.feedback %}<div class="feedback-box mt-4"><strong>Previous feedback</strong><p class="mb-0">{{ submission.feedback|linebreaksbr }}</p></div>{% endif %}
+    </section>
+    <section class="panel-card mt-4"><h2 class="panel-title mb-3">Evaluation history</h2>{% for item in evaluations %}<div class="evaluation-row"><div class="d-flex justify-content-between"><strong>{{ item.get_status_display }}</strong><small class="text-secondary">{{ item.created_at|date:"M j, Y H:i" }}</small></div><div>{% if item.marks != None %}{{ item.marks }}/100{% else %}No marks{% endif %} · {{ item.evaluator.name }}</div><p class="mb-0">{{ item.feedback|default:"No feedback" }}</p></div>{% empty %}<p class="text-secondary mb-0">No evaluation has been recorded.</p>{% endfor %}</section></div>
+    <div class="col-lg-6"><section class="panel-card form-panel"><h2 class="panel-title mb-3">Record evaluation</h2><form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+        {% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>{% endfor %}
+        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+        <p class="small text-secondary">Rejecting or requesting resubmission requires a feedback reason. A solution file is optional.</p>
+        <button class="btn btn-primary" type="submit">Save evaluation</button>
+    </form></section></div>
+</div>
+{% endblock %}

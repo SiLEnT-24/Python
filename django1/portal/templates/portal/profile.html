@@ -1,0 +1,17 @@
+{% extends 'portal/base.html' %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<div class="mb-4"><p class="eyebrow mb-1">ACCOUNT</p><h1 class="page-title mb-1">My profile</h1><p class="text-secondary mb-0">{% if student.role == 'student' %}Enrollment #{{ student.pk }}{% else %}Administrator account{% endif %}</p></div>
+<div class="row g-4">
+    <div class="col-lg-6"><section class="panel-card form-panel"><h2 class="panel-title mb-3">Personal information</h2><form method="post" novalidate>{% csrf_token %}
+        {% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>{% endfor %}
+        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+        <button class="btn btn-primary" type="submit">Save profile</button>
+    </form></section></div>
+    <div class="col-lg-6"><section class="panel-card form-panel"><h2 class="panel-title mb-3">Change password</h2><form method="post" action="{% url 'portal:change-password' %}" novalidate>{% csrf_token %}
+        {% for field in password_form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>{% endfor %}
+        {% if password_form.non_field_errors %}<div class="alert alert-danger">{{ password_form.non_field_errors }}</div>{% endif %}
+        <button class="btn btn-outline-primary" type="submit">Update password</button>
+    </form></section></div>
+</div>
+{% endblock %}

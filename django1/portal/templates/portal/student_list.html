@@ -1,0 +1,31 @@
+{% extends 'portal/base.html' %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div><p class="eyebrow mb-1">ADMINISTRATION</p><h1 class="page-title mb-1">Students</h1><p class="text-secondary mb-0">Search, update, and manage student access.</p></div>
+    <div class="d-flex gap-2"><a class="btn btn-outline-primary" href="{% url 'portal:students-csv' %}">Export CSV</a><a class="btn btn-primary" href="{% url 'portal:student-create' %}">Add student</a></div>
+</div>
+<section class="panel-card">
+    <form method="get" class="row g-2 align-items-end mb-3">
+        <div class="col-md-7"><label class="form-label" for="student-search">Search name, email or enrollment number</label><input id="student-search" class="form-control" type="search" name="q" value="{{ q }}"></div>
+        <div class="col-md-3"><label class="form-label" for="active-filter">Account status</label><select class="form-select" name="active" id="active-filter"><option value="">All</option><option value="yes" {% if active == 'yes' %}selected{% endif %}>Active</option><option value="no" {% if active == 'no' %}selected{% endif %}>Deactivated</option></select></div>
+        <div class="col-md-2"><button class="btn btn-outline-secondary w-100">Filter</button></div>
+    </form>
+    <div class="table-responsive">
+        <table class="table align-middle portal-table">
+            <thead><tr><th>Enrollment</th><th>Student</th><th>Email</th><th>Mobile</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            {% for student in students %}
+                <tr>
+                    <td>#{{ student.pk }}</td><td><strong>{{ student.name }}</strong></td><td>{{ student.emailid }}</td><td>{{ student.mobile }}</td>
+                    <td>{% if student.is_active %}<span class="status-pill status-approved">Active</span>{% else %}<span class="status-pill status-rejected">Inactive</span>{% endif %}</td>
+                    <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{% url 'portal:student-edit' student.pk %}">View / edit</a>
+                        <form class="d-inline" method="post" action="{% url 'portal:student-toggle' student.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary" type="submit">{% if student.is_active %}Deactivate{% else %}Reactivate{% endif %}</button></form>
+                    </td>
+                </tr>
+            {% empty %}<tr><td colspan="6" class="text-center text-secondary py-4">No matching students.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

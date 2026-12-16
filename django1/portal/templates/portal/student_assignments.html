@@ -1,0 +1,23 @@
+{% extends 'portal/base.html' %}
+{% block title %}Available assignments{% endblock %}
+{% block content %}
+<div class="mb-4"><p class="eyebrow mb-1">STUDENT PORTAL</p><h1 class="page-title mb-1">Available assignments</h1><p class="text-secondary mb-0">Review instructions and submit work before the deadline.</p></div>
+<section class="panel-card">
+    <form method="get" class="row g-2 align-items-end mb-4">
+        <div class="col-md-5"><label class="form-label" for="assignment-search">Search</label><input id="assignment-search" class="form-control" type="search" name="q" value="{{ q }}" placeholder="Title, subject or description"></div>
+        <div class="col-md-3"><label class="form-label" for="subject">Subject</label><select class="form-select" name="subject" id="subject"><option value="">All subjects</option>{% for item in subjects %}<option value="{{ item }}" {% if subject == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></div>
+        <div class="col-md-2"><label class="form-label" for="sort">Sort</label><select class="form-select" name="sort" id="sort"><option value="due_date" {% if sort == 'due_date' %}selected{% endif %}>Deadline</option><option value="-due_date" {% if sort == '-due_date' %}selected{% endif %}>Latest deadline</option><option value="title" {% if sort == 'title' %}selected{% endif %}>Title</option></select></div>
+        <div class="col-md-2"><button class="btn btn-outline-secondary w-100">Apply</button></div>
+    </form>
+    <div class="row g-3">
+        {% for assignment in assignments %}
+        <div class="col-lg-6"><article class="assignment-card h-100">
+            <div class="d-flex justify-content-between gap-2"><span class="eyebrow">{% if assignment.extra %}{{ assignment.extra.subject|default:"ASSIGNMENT" }}{% else %}ASSIGNMENT{% endif %}</span><span class="status-pill">{{ assignment.portal_status }}</span></div>
+            <h2 class="h5 mt-2"><a href="{% url 'portal:assignment-detail' assignment.pk %}">{{ assignment.title }}</a></h2>
+            <p class="text-secondary small">{{ assignment.description|truncatechars:140 }}</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto"><span class="small">Due {{ assignment.due_date|date:"M j, Y" }}</span>{% if assignment.extra %}<span class="priority priority-{{ assignment.extra.priority|lower }}">{{ assignment.extra.priority }}</span>{% endif %}</div>
+        </article></div>
+        {% empty %}<div class="col-12"><p class="text-center text-secondary py-4 mb-0">No assignments match your filters.</p></div>{% endfor %}
+    </div>
+</section>
+{% endblock %}

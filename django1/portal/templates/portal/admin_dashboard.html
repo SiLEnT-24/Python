@@ -1,0 +1,57 @@
+{% extends 'portal/base.html' %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div><p class="eyebrow mb-1">ADMINISTRATION</p><h1 class="page-title mb-1">Dashboard</h1><p class="text-secondary mb-0">Your assignment and student overview.</p></div>
+    <a class="btn btn-primary" href="{% url 'portal:assignment-create' %}">Create assignment</a>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3"><div class="metric-card"><span>Registered students</span><strong>{{ total_students }}</strong><small>{{ active_students }} active</small></div></div>
+    <div class="col-6 col-xl-3"><div class="metric-card"><span>Active assignments</span><strong>{{ total_assignments }}</strong><small>Published to students</small></div></div>
+    <div class="col-6 col-xl-3"><div class="metric-card"><span>Awaiting review</span><strong>{{ pending_submissions }}</strong><small>Submitted or under review</small></div></div>
+    <div class="col-6 col-xl-3"><div class="metric-card"><span>Completed</span><strong>{{ completed_submissions }}</strong><small>{{ rejected_submissions }} rejected submissions</small></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-xl-7">
+        <section class="panel-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3"><div><h2 class="panel-title">Monthly assignments</h2><p class="text-secondary small mb-0">New assignments published over the last six months</p></div></div>
+            <div class="chart-bars">
+                {% for month in monthly %}
+                <div class="chart-row"><span>{{ month.label }}</span><div class="chart-track"><div class="chart-fill" style="width: {{ month.width }}%"></div></div><strong>{{ month.total }}</strong></div>
+                {% empty %}<p class="text-secondary">No assignment activity yet.</p>{% endfor %}
+            </div>
+        </section>
+    </div>
+    <div class="col-xl-5">
+        <section class="panel-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="panel-title">Recent activity</h2><a href="{% url 'portal:activities' %}" class="small">View all</a></div>
+            <div class="activity-list">
+                {% for item in recent_activities %}
+                <div class="activity-item"><span class="activity-dot"></span><div><strong>{{ item.action }}</strong><p class="mb-0 small text-secondary">{% if item.actor %}{{ item.actor.name }} · {% endif %}{{ item.created_at|date:"M j, H:i" }}</p></div></div>
+                {% empty %}<p class="text-secondary">Recent portal events will appear here.</p>{% endfor %}
+            </div>
+        </section>
+    </div>
+    <div class="col-12">
+        <section class="panel-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><h2 class="panel-title mb-0">Latest submissions</h2><a href="{% url 'portal:submissions-csv' %}" class="btn btn-sm btn-outline-primary">Export CSV</a></div>
+            <div class="table-responsive">
+                <table class="table align-middle portal-table">
+                    <thead><tr><th>Assignment</th><th>Student</th><th>Submitted</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                    {% for submission in recent_submissions %}
+                        <tr>
+                            <td><a href="{% url 'portal:assignment-detail' submission.published_assignment_id %}">{{ submission.published_assignment.title }}</a></td>
+                            <td>{{ submission.student.name }}</td>
+                            <td>{{ submission.submitted_at|date:"M j, Y H:i" }}</td>
+                            <td><span class="status-pill status-{{ submission.status|slugify }}">{{ submission.get_status_display|default:submission.status }}</span></td>
+                            <td><a class="btn btn-sm btn-outline-secondary" href="{% url 'portal:submission-review' submission.pk %}">Review</a></td>
+                        </tr>
+                    {% empty %}<tr><td colspan="5" class="text-center text-secondary py-4">No submissions yet.</td></tr>{% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

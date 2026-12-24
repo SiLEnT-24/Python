@@ -57,8 +57,7 @@ def register(request):
      try:
       if not name or len(name) > 30:
        raise ValidationError("Enter a name of 1 to 30 characters.")
-      if not mobile.isdigit() or len(mobile) != 10:
-       raise ValidationError("Enter a valid 10 digit mobile number.")
+      mobile = models.normalize_indian_mobile(mobile)
       EmailValidator()(emailid)
       if models.mstuser1.objects.filter(emailid__iexact=emailid).exists():
        raise ValidationError("Email ID already registered.")

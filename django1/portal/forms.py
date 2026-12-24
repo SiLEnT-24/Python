@@ -6,7 +6,7 @@ from django.core.exceptions import ValidationError
 from django.contrib.auth.password_validation import validate_password
 from django.db.models import Q
 from django1.auth_utils import verify_user_password
-from django1.models import mstuser1
+from django1.models import mstuser1, normalize_indian_mobile
 
 from .models import (
     AssignmentDetail,
@@ -61,10 +61,7 @@ class StudentCreateForm(StyledFormMixin, forms.ModelForm):
         return email
 
     def clean_mobile(self):
-        mobile = self.cleaned_data["mobile"].strip()
-        if not mobile.isdigit() or len(mobile) != 10:
-            raise ValidationError("Enter a valid 10 digit mobile number.")
-        return mobile
+        return normalize_indian_mobile(self.cleaned_data["mobile"])
 
     def clean_password(self):
         password = self.cleaned_data["password"]
@@ -95,10 +92,7 @@ class StudentEditForm(StyledFormMixin, forms.ModelForm):
         return email
 
     def clean_mobile(self):
-        mobile = self.cleaned_data["mobile"].strip()
-        if not mobile.isdigit() or len(mobile) != 10:
-            raise ValidationError("Enter a valid 10 digit mobile number.")
-        return mobile
+        return normalize_indian_mobile(self.cleaned_data["mobile"])
 
 
 class ProfileForm(StudentEditForm):

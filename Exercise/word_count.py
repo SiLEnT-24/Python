@@ -13,3 +13,4 @@ for country in countries:
         output.append(country)
 
 print(counter)
+print(output)

@@ -2,16 +2,16 @@
     "student1": {
         "name": "Alice",
         "rollno": 123,
-        "percentage": 87.6
+        "percentage": 85.6
     },
     "student2": {
         "name": "slice",
         "rollno": 124,
-        "percentage": 89.6
+        "percentage": 90.6
     },
     "student3": {
         "name": "blice",
         "rollno": 125,
-        "percentage": 88.6
+        "percentage": 84.6
     }
 }

@@ -1,9 +1,9 @@
 import json
 
 students = {
-    'student1':{"name":"Alice", "rollno":123, "percentage":87.6},
-    'student2':{"name":"slice", "rollno":124, "percentage":89.6},
-    'student3':{"name":"blice", "rollno":125, "percentage":88.6}
+    'student1':{"name":"Alice", "rollno":123, "percentage":85.6},
+    'student2':{"name":"slice", "rollno":124, "percentage":90.6},
+    'student3':{"name":"blice", "rollno":125, "percentage":84.6}
 }
 
 print(students)
@@ -15,8 +15,20 @@ print(type(students))
     
 #load
 
-with open("student_data.json",'r') as fh:
+'''with open("student_data.json",'r') as fh:
     data=json.load(fh)
 
 print(data)
-print(type(data))
+print(type(data))'''
+
+# Update
+# read old data from json file
+with open("student_data.json",'r') as fh:
+    data=json.load(fh)
+
+data.update(students)
+
+#dump : write updated data in json file
+
+with open("student_data.json",'w') as fh:
+    json.dump(data,fh,indent=4)
